@@ -1,0 +1,17 @@
+fastapi
+uvicorn[standard]
+pydantic
+pydantic-settings
+requests
+python-dotenv
+google-cloud-aiplatform
+google-cloud-storage
+sqlalchemy
+psycopg2-binary
+pandas
+numpy
+pytest
+httpx
+pytest-mock
+pytest-env
+freezegun
