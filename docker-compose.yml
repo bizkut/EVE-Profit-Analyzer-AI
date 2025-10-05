@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  backend:
+    build: .
+    ports:
+      - "8000:80"
+    environment:
+      - DATABASE_URL=postgresql://user:password@db/eve_profit
+      - EVEREF_BASE_URL=https://data.everef.net
+      - REGION_ID=10000002
+      - TAX_RATE=0.08
+      - BROKER_FEE=0.03
+    depends_on:
+      - db
+    volumes:
+      - ./app:/usr/src/app/app
+
+  db:
+    image: postgres:13
+    environment:
+      - POSTGRES_USER=user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=eve_profit
+    volumes:
+      - postgres_data:/var/lib/postgresql/data/
+    ports:
+      - "5432:5432"
+
+volumes:
+  postgres_data:
