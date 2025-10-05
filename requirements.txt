@@ -1,0 +1,10 @@
+requests
+fastapi
+uvicorn
+sqlalchemy
+psycopg2-binary
+pandas
+numpy
+pytest
+httpx
+pytest-mock
